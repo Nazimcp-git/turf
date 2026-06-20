@@ -1,0 +1,27 @@
+{
+  "name": "TurfMate Kerala",
+  "short_name": "TurfMate",
+  "description": "Book. Play. Win. — Kerala's #1 Sports Turf Booking Platform",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#00C47D",
+  "background_color": "#1A1A2E",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["sports", "lifestyle"],
+  "lang": "en",
+  "dir": "ltr"
+}

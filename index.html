@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#00C47D">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="TurfMate — Book. Play. Win. Kerala's #1 Sports Turf Booking Platform. Discover and book football, cricket, badminton turfs near you in seconds.">
+  
+  <title>TurfMate — Book. Play. Win.</title>
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            turf: {
+              50:  '#ECFDF5',
+              100: '#D1FAE5',
+              200: '#A7F3D0',
+              300: '#6EE7B7',
+              400: '#34D399',
+              500: '#00C47D',
+              600: '#00A366',
+              700: '#047857',
+              800: '#065F46',
+              900: '#064E3B',
+            },
+            navy: {
+              DEFAULT: '#1A1A2E',
+              light:   '#2D2D44',
+              dark:    '#0F0F1A',
+            },
+            accent: {
+              DEFAULT: '#FF6B35',
+              light:   '#FF8F66',
+              dark:    '#E55A25',
+            },
+            surface: {
+              light: '#F0FFF8',
+              dark:  '#0F0F1A',
+            }
+          },
+          borderRadius: {
+            'card': '1rem',
+            'pill': '9999px',
+            'modal': '1.5rem',
+          },
+          animation: {
+            'bounce-in':    'bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)',
+            'slide-up':     'slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+            'slide-down':   'slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+            'slide-left':   'slideLeft 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
+            'slide-right':  'slideRight 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
+            'fade-in':      'fadeIn 0.3s ease-out',
+            'fade-out':     'fadeOut 0.3s ease-out',
+            'shimmer':      'shimmer 1.5s infinite linear',
+            'pulse-soft':   'pulseSoft 2s infinite ease-in-out',
+            'spin-slow':    'spin 2s linear infinite',
+            'confetti':     'confettiFall 1.2s ease-out forwards',
+          },
+          keyframes: {
+            bounceIn: {
+              '0%':   { transform: 'scale(0) rotate(-10deg)', opacity: '0' },
+              '60%':  { transform: 'scale(1.15) rotate(3deg)', opacity: '1' },
+              '100%': { transform: 'scale(1) rotate(0deg)' },
+            },
+            slideUp: {
+              '0%':   { transform: 'translateY(100%)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            slideDown: {
+              '0%':   { transform: 'translateY(0)', opacity: '1' },
+              '100%': { transform: 'translateY(100%)', opacity: '0' },
+            },
+            slideLeft: {
+              '0%':   { transform: 'translateX(30px)', opacity: '0' },
+              '100%': { transform: 'translateX(0)', opacity: '1' },
+            },
+            slideRight: {
+              '0%':   { transform: 'translateX(-30px)', opacity: '0' },
+              '100%': { transform: 'translateX(0)', opacity: '1' },
+            },
+            fadeIn: {
+              '0%':   { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            fadeOut: {
+              '0%':   { opacity: '1' },
+              '100%': { opacity: '0' },
+            },
+            shimmer: {
+              '0%':   { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: '1' },
+              '50%':      { opacity: '0.6' },
+            },
+            confettiFall: {
+              '0%':   { transform: 'translateY(-100vh) rotate(0deg)', opacity: '1' },
+              '100%': { transform: 'translateY(100vh) rotate(720deg)', opacity: '0' },
+            },
+          },
+          spacing: {
+            'safe-b': 'env(safe-area-inset-bottom, 0px)',
+            'safe-t': 'env(safe-area-inset-top, 0px)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Firebase SDK (Compat for global access) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <!-- Leaflet.js for Maps -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Leaflet MarkerCluster for map view -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+  <!-- Chart.js for Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- QRCode.js for Booking Tickets -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.4.4/qrcode.min.js"></script>
+
+  <!-- html5-qrcode for Ticket Verification -->
+  <script src="https://unpkg.com/html5-qrcode/html5-qrcode.min.js"></script>
+
+  <!-- ─── Custom Styles ──────────────────────────────────────────────── -->
+  <style>
+    /* ─── Global Reset & Base ───────────────────────────────── */
+    * { -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overscroll-behavior-y: contain;
+    }
+
+    /* ─── Scrollbar Hiding ──────────────────────────────────── */
+    .scrollbar-hide, .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .scrollbar-hide::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
+    .hidden { display: none !important; }
+
+    /* ─── Page Transitions ──────────────────────────────────── */
+    .page-enter-right {
+      animation: slideLeft 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .page-enter-left {
+      animation: slideRight 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .page-exit-left {
+      animation: fadeOut 0.15s ease-out forwards;
+    }
+    .page-exit-right {
+      animation: fadeOut 0.15s ease-out forwards;
+    }
+
+    @keyframes slideLeft {
+      from { transform: translateX(30px); opacity: 0; }
+      to   { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideRight {
+      from { transform: translateX(-30px); opacity: 0; }
+      to   { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to   { opacity: 0; }
+    }
+
+    /* ─── Shimmer Skeleton ──────────────────────────────────── */
+    .skeleton {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite linear;
+      border-radius: 0.5rem;
+    }
+    .dark .skeleton {
+      background: linear-gradient(90deg, #1e1e30 25%, #2a2a45 50%, #1e1e30 75%);
+      background-size: 200% 100%;
+    }
+
+    /* ─── Toast Animations ──────────────────────────────────── */
+    .toast-enter {
+      animation: toastIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .toast-exit {
+      animation: toastOut 0.25s ease-in forwards;
+    }
+    @keyframes toastIn {
+      from { transform: translateY(-100%) scale(0.9); opacity: 0; }
+      to   { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @keyframes toastOut {
+      from { transform: translateX(0); opacity: 1; }
+      to   { transform: translateX(100%); opacity: 0; }
+    }
+
+    /* ─── Bottom Sheet / Modal ──────────────────────────────── */
+    .modal-overlay {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .modal-sheet {
+      animation: sheetUp 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .modal-sheet-exit {
+      animation: sheetDown 0.25s ease-in forwards;
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(100%); }
+      to   { transform: translateY(0); }
+    }
+    @keyframes sheetDown {
+      from { transform: translateY(0); }
+      to   { transform: translateY(100%); }
+    }
+
+    /* ─── Bottom Nav ────────────────────────────────────────── */
+    #bottom-nav {
+      padding-bottom: env(safe-area-inset-bottom, 8px);
+    }
+
+    /* ─── Confetti ──────────────────────────────────────────── */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      opacity: 0;
+      animation: confettiFall 1.2s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ─── Glass Effect ──────────────────────────────────────── */
+    .glass {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .dark .glass {
+      background: rgba(15, 15, 26, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ─── Input Default Colors ──────────────────────────────── */
+    input, textarea, select {
+      color: #111827; /* text-gray-900 */
+    }
+    .dark input, .dark textarea, .dark select {
+      color: #ffffff; /* text-white */
+    }
+
+    /* ─── Input Focus Ring ──────────────────────────────────── */
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0, 196, 125, 0.25);
+      border-color: #00C47D;
+    }
+
+    /* ─── Button Press Effect ───────────────────────────────── */
+    .btn-press { transition: transform 0.1s ease; }
+    .btn-press:active { transform: scale(0.97); }
+
+    /* ─── Swipeable Gallery ─────────────────────────────────── */
+    .gallery-container {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .gallery-slide {
+      scroll-snap-align: center;
+      flex-shrink: 0;
+    }
+
+    /* ─── Progress Bar for Toasts ──────────────────────────── */
+    .toast-progress {
+      animation: toastProgress var(--toast-duration, 3s) linear forwards;
+    }
+    @keyframes toastProgress {
+      from { width: 100%; }
+      to   { width: 0%; }
+    }
+
+    /* ─── Custom Checkbox / Toggle ──────────────────────────── */
+    .toggle-switch {
+      width: 44px; height: 24px;
+      background: #D1D5DB;
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .toggle-switch.active { background: #00C47D; }
+    .toggle-switch::after {
+      content: '';
+      width: 20px; height: 20px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px; left: 2px;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .toggle-switch.active::after { transform: translateX(20px); }
+
+    /* ─── Dot indicator for carousels ───────────────────────── */
+    .dot-indicator {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      transition: all 0.3s;
+    }
+    .dot-indicator.active {
+      width: 20px;
+      border-radius: 3px;
+      background: white;
+    }
+
+    /* ─── Star Rating ───────────────────────────────────────── */
+    .star-input { cursor: pointer; transition: transform 0.15s; }
+    .star-input:hover { transform: scale(1.2); }
+
+    /* ─── Floating Action Button ────────────────────────────── */
+    .fab {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #00C47D;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 196, 125, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      z-index: 40;
+    }
+    .fab:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(0, 196, 125, 0.5); }
+    .fab:active { transform: scale(0.95); }
+
+    /* ─── Map Markers ──────────────────────────────────────── */
+    .turf-map-marker {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, #00C47D, #00A366);
+      border: 3px solid white;
+      border-radius: 50%;
+      box-shadow: 0 2px 10px rgba(0, 196, 125, 0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .turf-map-marker:hover {
+      transform: scale(1.15);
+      box-shadow: 0 4px 16px rgba(0, 196, 125, 0.5);
+    }
+    .turf-map-marker.selected {
+      background: linear-gradient(135deg, #FF6B35, #E55A25);
+      box-shadow: 0 2px 10px rgba(255, 107, 53, 0.4);
+    }
+    .user-location-marker {
+      width: 18px; height: 18px;
+      background: #3B82F6;
+      border: 3px solid white;
+      border-radius: 50%;
+      box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.2);
+      animation: pulseSoft 2s infinite ease-in-out;
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 16px !important;
+      padding: 0 !important;
+      overflow: hidden;
+    }
+    .leaflet-popup-content { margin: 0 !important; width: auto !important; }
+    .leaflet-popup-close-button {
+      color: white !important;
+      font-size: 18px !important;
+      top: 8px !important;
+      right: 8px !important;
+      z-index: 10;
+    }
+    .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large {
+      background: rgba(0, 196, 125, 0.3) !important;
+    }
+    .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div {
+      background: #00C47D !important;
+      color: white !important;
+      font-weight: 700 !important;
+    }
+    .location-search-results {
+      position: absolute;
+      top: 100%;
+      left: 0; right: 0;
+      background: white;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      z-index: 1000;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .dark .location-search-results {
+      background: #1A1A2E;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    /* ─── Responsive ────────────────────────────────────────── */
+    @media (min-width: 768px) {
+      #app { max-width: 480px; margin: 0 auto; }
+      #bottom-nav { max-width: 480px; left: 50%; transform: translateX(-50%); }
+      body { background: #f5f5f5; }
+      .dark body { background: #0a0a0a; }
+    }
+
+    /* ─── Dark Mode Overrides ───────────────────────────────── */
+    .dark body { background: #0F0F1A; color: #E5E7EB; }
+  </style>
+</head>
+
+<body class="h-full bg-surface-light dark:bg-surface-dark text-gray-900 dark:text-gray-100">
+
+  <!-- Splash Container (above everything) -->
+  <div id="splash-container" class="fixed inset-0 z-[100]"></div>
+
+  <!-- Main App Container -->
+  <div id="app" class="min-h-screen pb-20 relative"></div>
+
+  <!-- Bottom Navigation Bar -->
+  <div id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-50 glass border-t border-gray-200/50 dark:border-white/5" style="display:none;"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-0 left-0 right-0 z-[90] flex flex-col items-center pt-4 pointer-events-none" style="padding-top: env(safe-area-inset-top, 16px);"></div>
+
+  <!-- Modal / Bottom Sheet Container -->
+  <div id="modal-container" class="fixed inset-0 z-[80] pointer-events-none"></div>
+
+  <!-- Drawer Container -->
+  <div id="drawer-container" class="fixed inset-0 z-[70] pointer-events-none"></div>
+
+  <!-- App Entry Point -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
